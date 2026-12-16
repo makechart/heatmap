@@ -1,0 +1,28 @@
+[data-name=xaxis] { font-size: 0.8em }
+[data-name=yaxis] { font-size: 0.8em }
+.pdl-layout > div[data-type=layout]
+  display: grid
+  grid-template-columns: fit-content(2em) 1fr auto
+  grid-template-rows: 1fr fit-content(1em)
+  /* 0.5em for axis label at the boundary */
+  padding: 0 0.5em
+  & > .pdl-cell[data-name=scale]
+    grid-column: 3
+    grid-row: 1 / span 2
+    padding-left: .5em
+
+.pdl-layout.legend-bottom > div[data-type=layout]
+  grid-template-columns: fit-content(2em) 1fr
+  grid-template-rows: 1fr fit-content(2em) auto
+  & > .pdl-cell[data-name=scale]
+    grid-column: 1 / span 2
+    grid-row: 3
+    padding: .5em 0 0 0
+
+/* 色條 ( 自己畫在 layout 的 scale 群組裡 ), 這裡只撐出大小 */
+.pdl-cell[data-name=scale] > div
+  width: 4.5em
+  height: 10em
+.pdl-layout.legend-bottom .pdl-cell[data-name=scale] > div
+  width: auto
+  height: 2em
