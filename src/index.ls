@@ -354,8 +354,9 @@ mod = ({context, t}) ->
     # 之前是空的圖 ( 寬度 0 ) 的話只會留下第一個
     for i from 0 til 2
       @layout.update false
-      @xaxis.ticks @xorder
-      @yaxis.ticks @yorder
+      # 類別照原字顯示, 不然 0, 1, 2 這種數字會被軸當成數值格式化成 0.00
+      @xaxis.ticks @xorder.map -> {v: it, t: it}
+      @yaxis.ticks @yorder.map -> {v: it, t: it}
       box = @layout.get-box \view
       [w, h] = [box.width, box.height]
       @offset = [0, 0]
