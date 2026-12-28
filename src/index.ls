@@ -25,6 +25,14 @@ palettes =
   sequential: {name: "ylorrd", colors: <[#ffffcc #fed976 #fd8d3c #e31a1c #800026]>}
   diverging: {name: "rdbu", colors: <[#2166ac #67a9cf #f7f7f7 #ef8a62 #b2182b]>}
 
+# 給編輯器看的: 格子一律依數值上色, 頂層 palette 沒有作用, 顏色由 heat 的色票決定
+pal-inactive = <[diverging sequential]>.map (hm) ->
+  when: if hm == \diverging => {cfg: {'heat.mode': \diverging}} else {}
+  use: "heat.#hm"
+  reason:
+    en: "cells are colored by value, so their colors come from heat / #hm; this palette has no effect"
+    "zh-TW": "依數值上色，顏色由 heat 的 #hm 色票決定；這組色盤沒有作用"
+
 # ---------------------------------------------------------------- 顏色 ( 與 chinamapadv 的色階相同 )
 to-rgb = (c, ldcolor) ->
   c = c.value or c
@@ -196,6 +204,7 @@ mod = ({context, t}) ->
     xaxis: \axis
     yaxis: \axis
   }) <<< {
+    palette: {} <<< chart.utils.config.preset.default.palette <<< {inactive: pal-inactive}
     aggregate: type: \choice, values: <[sum mean count min max]>, default: \sum, desc: {en: "how several rows in the same cell are combined; without a value field, cells count rows", "zh-TW": "同一格有好幾列時如何合併；沒有綁數值時，格子的值是列數"}
     heat:
       mode: type: \choice, values: <[sequential diverging]>, default: \sequential, desc: {en: "sequential: one ramp from low to high; diverging: two colors on either side of a center value", "zh-TW": "sequential：由低到高一條色階；diverging：以中點分成兩側，各用一種顏色"}
